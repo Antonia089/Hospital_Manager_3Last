@@ -39,5 +39,6 @@ namespace Data_Hospital_Manager.Entities
         public ICollection<DoctorPatient> DoctorPatients { get; set; } = new List<DoctorPatient>();
         public Guid? UserId {  get; set; }
         public User? User {  get; set; }
+        public bool IsAccepted { get; set; } = false;
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Data_Hospital_Manager.Entities;
 using Hospital_Manager.ViewModels.User;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.SqlServer.Query.Internal;
@@ -80,6 +81,12 @@ namespace Hospital_Manager.Controllers
             await signInManager.SignOutAsync();
 
             return RedirectToAction("Login", "Account");
+        }
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            return View();
         }
     }
 }
