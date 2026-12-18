@@ -40,7 +40,35 @@
         <input asp-for="ConfirmPassword" class="form-control" />
         <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
     </div>
+    <div class="mb-3">
+        <label asp-for="Role">Registrate as</label>
+        <select asp-for="Role" class="form-control" id="roleSelect">
+            <option value="">Choose role</option>
+            <option value="Patient">Patient</option>
+            <option value="Doctor">Doctor</option>
+        </select>
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PhoneNumber">Phone number</label>
+        <input asp-for="PhoneNumber" class="form-control" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+    <div id="doctorFields" style="display:none">
+        <div class="mb-3">
+            <label asp-for="Speciality">Speciality</label>
+            <input asp-for="Speciality" class="form-control" />
+            <span asp-validation-for="Speciality" class="text-danger"></span>
+        </div>
 
+        <div class="mb-3">
+            <label asp-for="HospitalId">Hospital</label>
+            <select asp-for="HospitalId" asp-items="ViewBag.Hospitals" class="form-select">
+                <option value="">Choose hospital</option>                
+            </select>
+            <span asp-validation-for="HospitalId" class="text-danger"></span>
+        </div>
+    </div>
     <button type="submit" class="btn btn-success">Registration</button>
 
     <a asp-controller="Account" asp-action="Login" class="btn btn-secondary">Log in</a>
@@ -48,4 +76,6 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/Register.js" asp-append-version="true"></script>
 }

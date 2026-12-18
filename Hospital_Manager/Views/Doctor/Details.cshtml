@@ -56,7 +56,25 @@
 
     </dl>
 </div>
+@if(User.IsInRole("Admin") || User.IsInRole("Doctor"))
+{
+    <h4>Patients</h4>
+    if (Model.Patients.Any())
+    {
+        <select class="form-select">
+            <option selected disabled>View patients</option>
 
+            @foreach(var patient in Model.Patients)
+            {
+                <option>@patient</option>
+            }
+        </select>
+    }
+    else
+    {
+        <p>No patients assigned to this doctor.</p>
+    }
+}
 <div>
     @if(User.IsInRole("Admin"))
     {    
