@@ -64,7 +64,7 @@ namespace Hospital_Manager.Controllers
         public async Task<IActionResult> Register()
         {
             await PopulateRegisterDropdowns();
-            return View();
+            return View("Register1");
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -90,7 +90,7 @@ namespace Hospital_Manager.Controllers
             if (!ModelState.IsValid)
             {
                 await PopulateRegisterDropdowns();
-                return View(model);
+                return View("Register1",model);
             }
 
             var user = new User
@@ -104,13 +104,22 @@ namespace Hospital_Manager.Controllers
             };
 
             var result = await userManager.CreateAsync(user, model.Password);
+          
 
             if (result.Succeeded)
             {
                 var roleResult = await userManager.AddToRoleAsync(user, model.Role);
-                if (roleResult.Succeeded)
+
+                if (!roleResult.Succeeded)
                 {
-                    throw new Exception("Role assignment failed.");
+                    foreach (var error in roleResult.Errors)
+                    {
+                        ModelState.AddModelError("", error.Description);
+                    }
+
+                    await userManager.DeleteAsync(user);
+                    await PopulateRegisterDropdowns();
+                    return View("Register1", model);
                 }
                 if (model.Role == "Doctor")
                 {
@@ -124,7 +133,7 @@ namespace Hospital_Manager.Controllers
                         PhoneNumber = model.PhoneNumber,
                         Specialty = model.Speciality,
                         HospitalId = model.HospitalId!.Value,
-                        IsAccepted=true
+                        IsAccepted=false
                     };
                     await doctorService.AddDoctorAsync(doctor);
                 }
@@ -147,7 +156,7 @@ namespace Hospital_Manager.Controllers
                 ModelState.AddModelError("", error.Description);
             }
             await PopulateRegisterDropdowns();
-            return View(model);
+            return View("Register1",model);
         }
         [HttpPost]
         [ValidateAntiForgeryToken]

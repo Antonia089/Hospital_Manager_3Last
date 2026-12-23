@@ -16,15 +16,13 @@ namespace Data_Hospital_Manager.Configurations
 
         public static async Task SeedRolesAsync(RoleManager<IdentityRole<Guid>> roleManager)
         {
-            foreach (var roleName in Roles)
+            string[] roles = { "Admin", "Doctor", "Patient" };
+            foreach (var role in roles)
             {
-                if (await roleManager.RoleExistsAsync(roleName))
+                if (!await roleManager.RoleExistsAsync(role))
                 {
-                    continue;
+                    await roleManager.CreateAsync(new IdentityRole<Guid>(role));
                 }
-
-                var result = await roleManager.CreateAsync(new IdentityRole<Guid>(roleName));
-                EnsureSucceeded(result, $"създаването на ролята '{roleName}'");
             }
         }
 

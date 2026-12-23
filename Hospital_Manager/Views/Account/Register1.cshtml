@@ -1,0 +1,97 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Hospital_Manager.ViewModels.User.RegisterViewModel
+@{
+    ViewData["Title"] = "Register1";
+}
+<h2>Register</h2>
+<form asp-controller="Account" asp-action="Register" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="FirstName" class="form-label">  First Name</label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LastName" class="form-label">Last Name</label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="UserName" class="form-label">Username</label>
+        <input asp-for="UserName" class="form-control" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+        <input asp-for="PhoneNumber" class="form-control" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label">Password</label>
+        <input asp-for="Password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ConfirmPassword" class="form-label">ConfirmPassword</label>
+        <input asp-for="ConfirmPassword" class="form-control" />
+        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+    </div>
+    
+        
+        <<div class="mb-3">
+            <label class="form-label">Register in role of</label>
+
+            <select asp-for="Role" class="form-select">
+                <option value="">-- Select Role --</option>
+                <option value="Doctor">Doctor</option>
+                <option value="Patient">Patient</option>
+            </select>
+
+            <span asp-validation-for="Role" class="text-danger"></span>
+        </div>
+    <!-- Doctor Speciality -->
+    <div class="mb-3">
+        <label asp-for="Speciality" class="form-label">
+            Speciality
+        </label>
+
+        <input asp-for="Speciality" class="form-control" />
+
+        <span asp-validation-for="Speciality"
+              class="text-danger"></span>
+    </div>
+
+    <!-- Hospital -->
+    <div class="mb-3">
+        <label asp-for="HospitalId" class="form-label">
+            Hospital
+        </label>
+
+        <select asp-for="HospitalId"
+                asp-items="ViewBag.Hospitals"
+                class="form-select">
+
+            <option value="">-- Select Hospital --</option>
+
+        </select>
+
+        <span asp-validation-for="HospitalId"
+              class="text-danger"></span>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Register</button>
+    <a asp-controller="Account" asp-action="Login" class="btn-secondary">Login</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
